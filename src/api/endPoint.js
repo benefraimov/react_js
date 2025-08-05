@@ -1,0 +1,1 @@
+export const target_server ="https://node-js-mfxg.onrender.com"

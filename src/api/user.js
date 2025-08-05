@@ -5,8 +5,11 @@
 //  update
 //  get user
 
+import { target_server } from "./endPoint";
+
+
 export const registerUser = async (userData) => {
-    const res = await fetch('/api/users/register', {
+    const res = await fetch(`${target_server}/api/users/register`, {
         method: "POST",
         headers: {
             'Content-Type': "application/json"
@@ -21,7 +24,7 @@ export const registerUser = async (userData) => {
 }
 
 export const loginUser = async (userData) => {
-    const res = await fetch('/api/users/login', {
+    const res = await fetch(`${target_server}/api/users/login`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -40,7 +43,7 @@ export const logoutUser = async () => {
 }
 
 export const getUserProfile = async (token) => {
-    const res = await fetch("/api/users/profile", {
+    const res = await fetch(`${target_server}/api/users/profile`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",

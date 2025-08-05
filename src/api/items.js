@@ -1,9 +1,11 @@
+import { target_server } from "./endPoint";
+
 // GET - get all items
-export const fetchItems = async () => (await fetch('/api/items')).json();
+export const fetchItems = async () => (await fetch(`${target_server}/api/items`)).json();
 
 // POST - create new item
 export const createItem = async (data) => {
-  const res = await fetch('/api/items',
+  const res = await fetch(`${target_server}/api/items`,
     {
       method: 'POST',
       headers: {
@@ -18,7 +20,7 @@ export const createItem = async (data) => {
 
 // PUT - update item by id
 export const updateItem = async (id, data) => {
-  const res = await fetch(`/api/items/${id}`,
+  const res = await fetch(`${target_server}/api/items/${id}`,
     {
       method: 'PUT',
       headers: {
@@ -32,9 +34,9 @@ export const updateItem = async (id, data) => {
 
 // DELETE - erase item by id
 export const deleteItem = async (id) => {
-  const res = await fetch(`/api/items/${id}`, 
-    { 
-      method: 'DELETE' 
+  const res = await fetch(`${target_server}/api/items/${id}`,
+    {
+      method: 'DELETE'
     });
   if (!res.ok) throw new Error('Delete failed');
 };
